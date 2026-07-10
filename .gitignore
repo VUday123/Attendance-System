@@ -1,0 +1,15 @@
+# Dependencies - exclude at any depth
+node_modules/
+**/node_modules/
+
+# Environment variables (contains DB password + JWT secret)
+.env
+**/.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

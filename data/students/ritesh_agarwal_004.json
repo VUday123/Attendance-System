@@ -1,0 +1,17 @@
+{
+  "student_db_id": 84,
+  "user_id": 100,
+  "name": "Ritesh Agarwal",
+  "email": "ritesh.agarwal@student.school.com",
+  "role": "student",
+  "roll_no": "004",
+  "class": {
+    "id": 5,
+    "name": "Grade 10",
+    "section": "A"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.586Z",
+  "note": "Change this password after first login."
+}

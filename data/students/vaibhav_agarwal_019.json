@@ -1,0 +1,17 @@
+{
+  "student_db_id": 119,
+  "user_id": 135,
+  "name": "Vaibhav Agarwal",
+  "email": "vaibhav.agarwal@student.school.com",
+  "role": "student",
+  "roll_no": "019",
+  "class": {
+    "id": 6,
+    "name": "Grade 10",
+    "section": "B"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.685Z",
+  "note": "Change this password after first login."
+}

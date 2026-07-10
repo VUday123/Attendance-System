@@ -1,0 +1,17 @@
+{
+  "student_db_id": 180,
+  "user_id": 196,
+  "name": "Meera Bansal",
+  "email": "meera.bansal@student.school.com",
+  "role": "student",
+  "roll_no": "020",
+  "class": {
+    "id": 9,
+    "name": "Grade 11",
+    "section": "A"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.884Z",
+  "note": "Change this password after first login."
+}

@@ -1,0 +1,17 @@
+{
+  "student_db_id": 187,
+  "user_id": 203,
+  "name": "Neha Bansal",
+  "email": "neha.bansal@student.school.com",
+  "role": "student",
+  "roll_no": "007",
+  "class": {
+    "id": 10,
+    "name": "Grade 12",
+    "section": "A"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.904Z",
+  "note": "Change this password after first login."
+}

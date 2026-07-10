@@ -1,0 +1,17 @@
+{
+  "student_db_id": 42,
+  "user_id": 58,
+  "name": "Krishna Agarwal",
+  "email": "krishna.agarwal@student.school.com",
+  "role": "student",
+  "roll_no": "002",
+  "class": {
+    "id": 3,
+    "name": "Grade 9",
+    "section": "C"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.470Z",
+  "note": "Change this password after first login."
+}

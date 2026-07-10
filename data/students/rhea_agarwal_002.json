@@ -1,0 +1,17 @@
+{
+  "student_db_id": 82,
+  "user_id": 98,
+  "name": "Rhea Agarwal",
+  "email": "rhea.agarwal@student.school.com",
+  "role": "student",
+  "roll_no": "002",
+  "class": {
+    "id": 5,
+    "name": "Grade 10",
+    "section": "A"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.581Z",
+  "note": "Change this password after first login."
+}

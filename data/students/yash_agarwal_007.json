@@ -1,0 +1,17 @@
+{
+  "student_db_id": 127,
+  "user_id": 143,
+  "name": "Yash Agarwal",
+  "email": "yash.agarwal@student.school.com",
+  "role": "student",
+  "roll_no": "007",
+  "class": {
+    "id": 7,
+    "name": "Grade 10",
+    "section": "C"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.707Z",
+  "note": "Change this password after first login."
+}

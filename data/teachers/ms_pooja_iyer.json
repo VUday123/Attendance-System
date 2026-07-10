@@ -1,0 +1,11 @@
+{
+  "id": 13,
+  "name": "Ms. Pooja Iyer",
+  "email": "pooja.iyer@school.com",
+  "role": "teacher",
+  "subject": "Art & Design",
+  "password": "Teacher@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.231Z",
+  "note": "Change this password after first login."
+}

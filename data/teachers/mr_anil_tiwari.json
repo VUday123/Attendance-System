@@ -1,0 +1,11 @@
+{
+  "id": 16,
+  "name": "Mr. Anil Tiwari",
+  "email": "anil.tiwari@school.com",
+  "role": "teacher",
+  "subject": "Environmental Science",
+  "password": "Teacher@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.240Z",
+  "note": "Change this password after first login."
+}
