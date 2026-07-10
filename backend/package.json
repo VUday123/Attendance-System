@@ -1,21 +1,44 @@
 {
-  "name": "attendance-system-backend",
-  "version": "1.0.0",
-  "description": "Attendance & Marks Management System API",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "seed": "node db/seed.js",
-    "setup": "node db/seed.js",
-    "populate-data": "node db/populateStudentData.js"
-  },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "jsonwebtoken": "^9.0.2",
-    "pg": "^8.12.0"
-  }
+    "name":  "attendance-system-backend",
+    "version":  "1.0.0",
+    "description":  "Attendance \u0026 Marks Management System API",
+    "main":  "server.js",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "dev":  "node --watch server.js",
+                    "seed":  "node db/seed.js",
+                    "test":  "jest --runInBand --forceExit --coverage",
+                    "lint":  "eslint . --ext .js --ignore-pattern node_modules",
+                    "lint:fix":  "eslint . --ext .js --fix --ignore-pattern node_modules"
+                },
+    "dependencies":  {
+                         "bcryptjs":  "^2.4.3",
+                         "cors":  "^2.8.5",
+                         "dotenv":  "^16.4.5",
+                         "express":  "^4.19.2",
+                         "jsonwebtoken":  "^9.0.2",
+                         "pg":  "^8.12.0",
+                         "swagger-jsdoc":  "^6.2.8",
+                         "swagger-ui-express":  "^5.0.1"
+                     },
+    "devDependencies":  {
+                            "jest":  "^29.7.0",
+                            "supertest":  "^7.0.0",
+                            "eslint":  "^8.57.0"
+                        },
+    "jest":  {
+                 "testEnvironment":  "node",
+                 "testMatch":  [
+                                   "**/tests/**/*.test.js"
+                               ],
+                 "collectCoverageFrom":  [
+                                             "routes/**/*.js",
+                                             "middleware/**/*.js",
+                                             "!**/node_modules/**"
+                                         ],
+                 "coverageReporters":  [
+                                           "text",
+                                           "lcov"
+                                       ]
+             }
 }

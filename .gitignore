@@ -1,15 +1,29 @@
-# Dependencies - exclude at any depth
+# -- Dependencies ------------------------------------------
 node_modules/
 **/node_modules/
 
-# Environment variables (contains DB password + JWT secret)
+# -- Environment variables (NEVER commit real secrets) -----
 .env
 **/.env
 
-# OS
-.DS_Store
-Thumbs.db
+# -- Build output ------------------------------------------
+dist/
+build/
 
-# Logs
+# -- Logs --------------------------------------------------
 *.log
 npm-debug.log*
+logs/
+
+# -- Test coverage -----------------------------------------
+coverage/
+.nyc_output/
+
+# -- OS / editor -------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# -- Docker volumes ----------------------------------------
+postgres-data/

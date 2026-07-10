@@ -1,213 +1,235 @@
-# Attendance & Marks Management System
+<h1 align="center">?? Attendance Management System</h1>
 
-A full-stack web app for managing student attendance and marks, with separate
-logins and dashboards for **Admins**, **Teachers**, and **Students**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/JWT-Auth-orange?logo=jsonwebtokens" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white" />
+</p>
 
-Built with: Node.js + Express (backend/API), PostgreSQL (database), and plain
-HTML/CSS/JavaScript (frontend) â€” no framework build step required.
-
----
-
-## Features
-
-- **JWT-based authentication** with bcrypt-hashed passwords, one login per role
-- **Role-based access control** â€” every API route checks the user's role, and
-  teachers can only see/edit the classes actually assigned to them
-- **Admin**: create/manage teacher & student accounts, create classes, assign
-  teachers and students to classes
-- **Teacher**: mark daily attendance (present/absent/late) for their classes,
-  view attendance % per student, enter/update subject marks
-- **Student**: view their own attendance history + attendance %, and their
-  own marks â€” read-only, can't see other students' data
+<p align="center">
+  A full-stack school attendance and marks management system with role-based authentication for <strong>Admin</strong>, <strong>Teachers</strong>, and <strong>Students</strong>.
+</p>
 
 ---
 
-## Project Structure
+## ? Features
 
-```
-attendance-system/
-â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ server.js              # Express app entry point
-â”‚   â”œâ”€â”€ config/db.js           # PostgreSQL connection pool
-â”‚   â”œâ”€â”€ middleware/auth.js     # JWT verification + role guard
-â”‚   â”œâ”€â”€ routes/
-â”‚   â”‚   â”œâ”€â”€ auth.js            # login, /me, change-password
-â”‚   â”‚   â”œâ”€â”€ admin.js           # user & class management
-â”‚   â”‚   â”œâ”€â”€ teacher.js         # attendance + marks entry
-â”‚   â”‚   â””â”€â”€ student.js         # read-only attendance/marks views
-â”‚   â”œâ”€â”€ db/
-â”‚   â”‚   â”œâ”€â”€ schema.sql         # table definitions
-â”‚   â”‚   â””â”€â”€ seed.js            # applies schema.sql + creates first admin
-â”‚   â””â”€â”€ .env.example           # copy to .env and fill in your own values
-â””â”€â”€ frontend/
-    â”œâ”€â”€ index.html              # login page
-    â”œâ”€â”€ admin/dashboard.html
-    â”œâ”€â”€ teacher/dashboard.html
-    â”œâ”€â”€ student/dashboard.html
-    â”œâ”€â”€ css/style.css
-    â””â”€â”€ js/api.js               # shared fetch helper (adds JWT header)
-```
+| Role | Capabilities |
+|------|-------------|
+| **Admin** | Create/manage teachers, students, classes · Assign teachers to classes |
+| **Teacher** | Mark daily attendance · Enter/update exam marks · View class summaries |
+| **Student** | View own attendance history & percentage · View exam marks |
 
-The Express server also serves the `frontend/` folder as static files, so
-the whole app runs from a single server on one port.
+- ?? JWT-based authentication with role guards
+- ??? PostgreSQL with parameterised queries (no SQL injection)
+- ?? Individual JSON profile files for every user (`data/students/`, `data/teachers/`, `data/admin/`)
+- ?? Single-server setup — Express serves the frontend statically
+- ?? Interactive API docs via **Swagger UI** at `/api-docs`
+- ?? Docker + Docker Compose for one-command setup
+- ? Integration tests with **Jest + Supertest**
+- ?? CI/CD via **GitHub Actions**
 
 ---
 
-## 1. Prerequisites
+## ?? Quick Start
 
-- [Node.js](https://nodejs.org) v18 or later
-- [PostgreSQL](https://www.postgresql.org/download/) v13 or later, running
-  locally or reachable over the network
-
----
-
-## 2. Database setup
-
-Create an empty database for the app (name doesn't matter, just match it in `.env`):
+### Option A — Docker (recommended)
 
 ```bash
-psql -U postgres -c "CREATE DATABASE attendance_system;"
+git clone https://github.com/VUday123/attendance-system.git
+cd attendance-system
+
+cp backend/.env.example backend/.env
+# Edit backend/.env and set a strong JWT_SECRET
+
+docker compose up --build
 ```
 
-You don't need to run `schema.sql` by hand â€” the seed script below does it
-for you.
+App will be available at **http://localhost:5000**
 
 ---
 
-## 3. Backend setup
+### Option B — Local (Node + PostgreSQL)
+
+#### Prerequisites
+- Node.js v18+
+- PostgreSQL 14+ running locally
+
+#### Steps
 
 ```bash
-cd backend
+# 1. Clone
+git clone https://github.com/VUday123/attendance-system.git
+cd attendance-system/backend
+
+# 2. Install dependencies
 npm install
+
+# 3. Configure environment
 cp .env.example .env
-```
+# Open .env and set DB_PASSWORD and JWT_SECRET
 
-Open `.env` and fill in your real values:
+# 4. Create the database
+psql -U postgres -c "CREATE DATABASE attendance_system;"
 
-```env
-PORT=5000
-
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=attendance_system
-DB_USER=postgres
-DB_PASSWORD=your_actual_postgres_password
-
-JWT_SECRET=replace_with_a_long_random_string     # e.g. output of: openssl rand -hex 32
-JWT_EXPIRES_IN=8h
-
-ADMIN_NAME=Super Admin
-ADMIN_EMAIL=admin@school.com
-ADMIN_PASSWORD=Admin@123
-```
-
-Then create the tables and your first admin account:
-
-```bash
+# 5. Seed (creates tables + 1 admin + 15 teachers + 200 students)
 npm run seed
-```
 
-This is safe to re-run â€” it only creates the admin account if one doesn't
-already exist, and `CREATE TABLE IF NOT EXISTS` won't touch existing data.
-
-Start the server:
-
-```bash
+# 6. Start
 npm start
 ```
 
-You should see: `Attendance system server running on http://localhost:5000`
+Open **http://localhost:5000**
 
 ---
 
-## 4. Using the app
+## ?? Default Login Credentials
 
-Open **http://localhost:5000** in your browser.
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@school.com` | `Admin@123` |
+| Teacher | `rajesh.kumar@school.com` | `Teacher@123` |
+| Student | `aarav.agarwal@student.school.com` | `Student@123` |
 
-Log in with the admin account you configured in `.env`
-(default: `admin@school.com` / `Admin@123`) and:
-
-1. Go to the **Teachers** tab â†’ create a teacher account
-2. Go to the **Classes** tab â†’ create a class and assign the teacher
-3. Go to the **Students** tab â†’ create student accounts and assign them to
-   the class
-
-Then log out and log back in as the teacher to mark attendance and enter
-marks, or as a student to see the read-only attendance/marks view.
-
-**Important:** change the default admin password after first login (there's
-a `POST /api/auth/change-password` endpoint â€” wire up a settings page for it,
-or call it directly, if you want that in the UI).
+> ?? Change all passwords immediately after first login.
 
 ---
 
-## 5. API Reference
+## ?? API Documentation
 
-All routes except `/api/auth/login` require an `Authorization: Bearer <token>`
-header. Get a token from the login endpoint.
+Interactive Swagger UI is available at:
 
-### Auth
-| Method | Route | Access | Description |
-|---|---|---|---|
-| POST | `/api/auth/login` | Public | `{ email, password }` â†’ `{ token, user }` |
-| GET | `/api/auth/me` | Any logged-in user | Current user's profile |
-| POST | `/api/auth/change-password` | Any logged-in user | `{ currentPassword, newPassword }` |
+```
+http://localhost:5000/api-docs
+```
 
-### Admin
-| Method | Route | Description |
-|---|---|---|
-| POST | `/api/admin/users` | Create a user: `{ name, email, password, role, classId?, rollNo? }` |
-| GET | `/api/admin/users?role=` | List users, optionally filtered by role |
-| PUT | `/api/admin/users/:id` | Update name/email/active status |
-| DELETE | `/api/admin/users/:id` | Delete a user |
-| PUT | `/api/admin/students/:studentRowId/assign` | Move a student to a different class |
-| POST | `/api/admin/classes` | Create a class: `{ name, section?, teacherId? }` |
-| GET | `/api/admin/classes` | List all classes |
-| PUT | `/api/admin/classes/:id` | Update a class |
-| DELETE | `/api/admin/classes/:id` | Delete a class |
+### Endpoint Summary
 
-### Teacher (only for classes they're assigned to)
-| Method | Route | Description |
-|---|---|---|
-| GET | `/api/teacher/classes` | Classes assigned to this teacher |
-| GET | `/api/teacher/classes/:classId/students` | Roster for a class |
-| POST | `/api/teacher/attendance` | `{ classId, date, records:[{studentId,status}] }` |
-| GET | `/api/teacher/attendance/:classId/:date` | Attendance for one date |
-| GET | `/api/teacher/attendance/:classId/summary` | Attendance % per student |
-| POST | `/api/teacher/marks` | `{ studentId, classId, subject, examType, marksObtained, maxMarks }` |
-| GET | `/api/teacher/marks/:classId` | All marks for a class |
-
-### Student (own data only)
-| Method | Route | Description |
-|---|---|---|
-| GET | `/api/student/profile` | Name, roll no, class |
-| GET | `/api/student/attendance` | Full history + attendance % |
-| GET | `/api/student/marks` | All marks entries |
+| Method | Endpoint | Role | Description |
+|--------|----------|------|-------------|
+| POST | `/api/auth/login` | Public | Login, returns JWT |
+| GET | `/api/auth/me` | Any | Get current user |
+| POST | `/api/auth/change-password` | Any | Change password |
+| GET | `/api/admin/users` | Admin | List all users |
+| POST | `/api/admin/users` | Admin | Create user |
+| PUT | `/api/admin/users/:id` | Admin | Update user |
+| DELETE | `/api/admin/users/:id` | Admin | Delete user |
+| GET | `/api/admin/classes` | Admin | List classes |
+| POST | `/api/admin/classes` | Admin | Create class |
+| GET | `/api/teacher/classes` | Teacher | My classes |
+| GET | `/api/teacher/attendance/:classId/:date` | Teacher | Get attendance for date |
+| POST | `/api/teacher/attendance` | Teacher | Save attendance |
+| GET | `/api/teacher/attendance/:classId/summary` | Teacher | Attendance summary |
+| POST | `/api/teacher/marks` | Teacher | Save marks |
+| GET | `/api/student/profile` | Student | My profile |
+| GET | `/api/student/attendance` | Student | My attendance |
+| GET | `/api/student/marks` | Student | My marks |
 
 ---
 
-## 6. Security notes
+## ??? Project Structure
 
-- Passwords are hashed with bcrypt (10 salt rounds) â€” never stored in plain text.
-- JWTs are signed with `JWT_SECRET` â€” **use a long random value in production**,
-  never the placeholder from `.env.example`.
-- Every teacher/student route re-checks ownership server-side (e.g. a teacher
-  cannot mark attendance for a class they're not assigned to, even by guessing
-  a class ID), so the API is safe even if someone bypasses the UI.
-- CORS is currently wide open (`app.use(cors())`) for easy local development.
-  If you deploy this publicly, restrict it to your actual frontend origin.
-- There's no rate-limiting on `/api/auth/login` â€” consider adding a package
-  like `express-rate-limit` before deploying publicly, to slow down
-  brute-force login attempts.
+```
+attendance-system/
++-- backend/
+¦   +-- config/
+¦   ¦   +-- db.js              # PostgreSQL pool
+¦   +-- db/
+¦   ¦   +-- schema.sql         # Table definitions
+¦   ¦   +-- seed.js            # Seeds 200 students, 15 teachers, 1 admin
+¦   +-- middleware/
+¦   ¦   +-- auth.js            # JWT authenticate + authorize
+¦   +-- routes/
+¦   ¦   +-- auth.js            # Login, me, change-password
+¦   ¦   +-- admin.js           # User & class management
+¦   ¦   +-- teacher.js         # Attendance & marks
+¦   ¦   +-- student.js         # Student self-service
+¦   +-- tests/
+¦   ¦   +-- auth.test.js       # Auth endpoint tests
+¦   ¦   +-- admin.test.js      # Admin endpoint tests
+¦   +-- swagger.js             # OpenAPI spec
+¦   +-- server.js              # Express app entry point
+¦   +-- Dockerfile
+¦   +-- .env.example
+¦   +-- package.json
++-- frontend/
+¦   +-- index.html             # Login page
+¦   +-- admin/                 # Admin dashboard
+¦   +-- teacher/               # Teacher dashboard
+¦   +-- student/               # Student dashboard
+¦   +-- css/style.css
+¦   +-- js/api.js
++-- data/
+¦   +-- admin/                 # 1 JSON profile file
+¦   +-- teachers/              # 15 JSON profile files
+¦   +-- students/              # 200 JSON profile files
++-- docker-compose.yml
++-- .github/
+¦   +-- workflows/
+¦       +-- ci.yml             # GitHub Actions CI
++-- .gitignore
++-- SETUP.md
++-- README.md
+```
 
 ---
 
-## 7. Possible next steps
+## ?? Docker
 
-- Password reset via email
-- CSV export of attendance/marks
-- Bulk-import students from a spreadsheet
-- Parent/guardian login role
-- Charts on the student dashboard (attendance trend over time)
+```bash
+# Build and start everything (app + postgres)
+docker compose up --build
 
-Ask if you'd like help adding any of these.
+# Stop
+docker compose down
+
+# Stop and remove volumes (wipes database)
+docker compose down -v
+```
+
+---
+
+## ? Tests
+
+```bash
+cd backend
+npm test
+```
+
+Tests cover:
+- `POST /api/auth/login` — valid login, wrong password, inactive user
+- `GET /api/auth/me` — authenticated, unauthenticated
+- `POST /api/admin/users` — create user, duplicate email
+- `GET /api/admin/classes` — list classes
+
+---
+
+## ?? CI/CD
+
+GitHub Actions runs on every push and pull request to `main`:
+
+1. Spins up a PostgreSQL service container
+2. Installs dependencies
+3. Runs the test suite
+4. Reports pass/fail
+
+See `.github/workflows/ci.yml`
+
+---
+
+## ?? Security Notes
+
+- Passwords hashed with **bcrypt** (10 rounds)
+- JWT tokens expire after **8 hours**
+- SQL injection prevented via **parameterised queries**
+- `.env` is git-ignored — never committed
+- Role-based middleware on every protected route
+
+---
+
+## ?? License
+
+MIT

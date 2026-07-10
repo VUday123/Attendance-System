@@ -1,0 +1,1 @@
+{"testEnvironment":"node","testMatch":["<rootDir>/tests/**/*.test.js"],"collectCoverageFrom":["routes/**/*.js","middleware/**/*.js"],"coverageReporters":["text","lcov"]}
