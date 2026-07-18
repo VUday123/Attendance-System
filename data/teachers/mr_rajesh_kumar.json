@@ -4,8 +4,9 @@
   "email": "rajesh.kumar@school.com",
   "role": "teacher",
   "subject": "Mathematics",
-  "password": "Teacher@123",
+  "password": "yE6KI2gqD9g9",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.198Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:11.517Z"
 }

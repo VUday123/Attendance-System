@@ -4,8 +4,9 @@
   "email": "suresh.patil@school.com",
   "role": "teacher",
   "subject": "Geography",
-  "password": "Teacher@123",
+  "password": "guB&u7u9ZqBX",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.217Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:11.949Z"
 }

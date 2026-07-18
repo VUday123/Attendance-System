@@ -1,0 +1,21 @@
+{
+  "name": "attendance-system-backend",
+  "version": "1.0.0",
+  "description": "Attendance & Marks Management System API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node db/seed.js",
+    "setup": "node db/seed.js",
+    "populate-data": "node db/populateStudentData.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0"
+  }
+}

@@ -4,8 +4,9 @@
   "email": "vijay.bhat@school.com",
   "role": "teacher",
   "subject": "Economics",
-  "password": "Teacher@123",
+  "password": "7vWO5Qm0eowe",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.223Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:12.087Z"
 }

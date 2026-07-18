@@ -1,0 +1,11 @@
+{
+  "id": 11,
+  "name": "Ms. Anita Nair",
+  "email": "anita.nair@school.com",
+  "role": "teacher",
+  "subject": "Political Science",
+  "password": "Teacher@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.225Z",
+  "note": "Change this password after first login."
+}

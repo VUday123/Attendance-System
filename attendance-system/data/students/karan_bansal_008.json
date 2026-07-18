@@ -1,0 +1,17 @@
+{
+  "student_db_id": 168,
+  "user_id": 184,
+  "name": "Karan Bansal",
+  "email": "karan.bansal@student.school.com",
+  "role": "student",
+  "roll_no": "008",
+  "class": {
+    "id": 9,
+    "name": "Grade 11",
+    "section": "A"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.847Z",
+  "note": "Change this password after first login."
+}

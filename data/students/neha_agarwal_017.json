@@ -10,8 +10,9 @@
     "name": "Grade 9",
     "section": "C"
   },
-  "password": "Student@123",
+  "password": "cvkcpYI55EBb",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.513Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:17.180Z"
 }

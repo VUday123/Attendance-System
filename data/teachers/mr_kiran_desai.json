@@ -4,8 +4,9 @@
   "email": "kiran.desai@school.com",
   "role": "teacher",
   "subject": "Music",
-  "password": "Teacher@123",
+  "password": "T#zKZx^xzmWm",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.234Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:12.361Z"
 }

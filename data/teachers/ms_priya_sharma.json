@@ -4,8 +4,9 @@
   "email": "priya.sharma@school.com",
   "role": "teacher",
   "subject": "Physics",
-  "password": "Teacher@123",
+  "password": "QR@LelzrfZHk",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.202Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:11.597Z"
 }

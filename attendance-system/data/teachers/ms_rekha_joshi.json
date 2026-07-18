@@ -1,0 +1,11 @@
+{
+  "id": 15,
+  "name": "Ms. Rekha Joshi",
+  "email": "rekha.joshi@school.com",
+  "role": "teacher",
+  "subject": "Hindi",
+  "password": "Teacher@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.237Z",
+  "note": "Change this password after first login."
+}

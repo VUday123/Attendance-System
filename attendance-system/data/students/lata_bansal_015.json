@@ -1,0 +1,17 @@
+{
+  "student_db_id": 175,
+  "user_id": 191,
+  "name": "Lata Bansal",
+  "email": "lata.bansal@student.school.com",
+  "role": "student",
+  "roll_no": "015",
+  "class": {
+    "id": 9,
+    "name": "Grade 11",
+    "section": "A"
+  },
+  "password": "Student@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.867Z",
+  "note": "Change this password after first login."
+}

@@ -1,0 +1,10 @@
+{
+  "id": 1,
+  "name": "Super Admin",
+  "email": "admin@school.com",
+  "role": "admin",
+  "password": "Admin@123",
+  "is_active": true,
+  "created_at": "2026-07-01T04:10:30.112Z",
+  "note": "Change this password immediately after first login."
+}

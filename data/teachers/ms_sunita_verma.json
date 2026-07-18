@@ -4,8 +4,9 @@
   "email": "sunita.verma@school.com",
   "role": "teacher",
   "subject": "Biology",
-  "password": "Teacher@123",
+  "password": "Yyae4cq#2Q%c",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.208Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:11.739Z"
 }

@@ -4,8 +4,9 @@
   "email": "kavita.rao@school.com",
   "role": "teacher",
   "subject": "History",
-  "password": "Teacher@123",
+  "password": "u47^bKt#KlmL",
   "is_active": true,
   "created_at": "2026-07-01T04:10:30.214Z",
-  "note": "Change this password after first login."
+  "note": "Change this password after first login.",
+  "updated_at": "2026-07-10T11:35:11.880Z"
 }
